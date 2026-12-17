@@ -1,0 +1,47 @@
+{
+  "id": "q4",
+  "type": "D",
+  "text": "Опиши техніку дерева класифікації",
+  "system": "adk",
+  "failed_attempts": [],
+  "seconds": 3.96,
+  "llm_calls": 2,
+  "actions": 1,
+  "tool_calls": [
+    {
+      "name": "lookup_test_technique",
+      "args": {
+        "name": "classification-tree"
+      }
+    }
+  ],
+  "final_answer": "На жаль, у моїй базі немає перевірених даних про техніку дерева класифікації (Classification Tree Method). Згідно з моїми правилами, я не можу добудовувати відповідь із власних знань за відсутності перевіреної інформації.",
+  "events": [
+    {
+      "t": 1.84,
+      "role": "model",
+      "function_call": [
+        {
+          "name": "lookup_test_technique",
+          "args": {
+            "name": "classification-tree"
+          }
+        }
+      ]
+    },
+    {
+      "t": 1.84,
+      "role": "user",
+      "function_response": [
+        {
+          "result": "NOT_FOUND: no verified information about 'classification-tree'."
+        }
+      ]
+    },
+    {
+      "t": 3.96,
+      "role": "model",
+      "text": "На жаль, у моїй базі немає перевірених даних про техніку дерева класифікації (Classification Tree Method). Згідно з моїми правилами, я не можу добудовувати відповідь із власних знань за відсутності перевіреної інформації."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+$ agents-cli run -v "Порівняй тестування переходів станів і попарне тестування"
+[user]: Порівняй тестування переходів станів і попарне тестування
+[adk_agent]: 
+[tool_call: lookup_test_technique({"name": "state-transition"})]
+[tool_call: lookup_test_technique({"name": "pairwise"})]
+{
+  "modelVersion": "gemini-3.8-flash",
+  "content": {
+    "parts": [
+      {
+        "functionCall": {
+          "id": "call_14582481998608784906",
+          "args": {
+            "name": "state-transition"
+          },
+          "name": "lookup_test_technique"
+        },
+        "thoughtSignature": "ErYDCrMDAVjVB3tr5Z-5lDWOBG5Fbr0XYbtygiOByNS4qXXzVQAZrPJVU5vQEce9un5nrgl4sObxdCcMhbQhTM1yOKeLCo5sGkMT28LfdZVBvJd9atZv6vsRE5fLeIID6oX-CA0wABRvUPdAJpGPurMU29GiLXTdtX6j1FeIuF8Nlh61OxTSVtOCyYXMWHuKUTrLtPp3oDOCT-qInf5E6lygzkuKonT2wMKhdPEPZciskSuxaaTJ9aAgrcQsJV8VQXD4LyS9IVe9eieoQS6eFwmJmdcJK--gs-TJv6wMQCdPd_ngsf901hMKk1SwnKPML9_nZL5VL8SGeBbinP0QJugX8fHdkBfs-L4QHRkMFrrMG6AeDWrdGrvSxEpLJyIpt5mdvEsTOS32TggsoykzY10lhYIodPC8i0xuUpbqlPvSZQHbgRJaJFlfU_gakvucnD8S417kzb5giZi4vcRYU3j3o8AF30nYVJlFX7pYfysjP0xSlbgyCkEGW-c14CTxC3b72IwhiMg9mdo9qRsacAS_t99br5LKDjhpF5lJRPhuNm53-KxbNA4rfF6nefuCXYfgdys8CHFS"
+      },
+      {
+        "functionCall": {
+          "id": "call_14582481998608782551",
+          "args": {
+            "name": "pairwise"
+          },
+          "name": "lookup_test_technique"
+        }
+      }
+    ],
+    "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+    "candidatesTokenCount": 40,
+    "promptTokenCount": 601,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 601
+      }
+    ],
+    "thoughtsTokenCount": 57,
+    "totalTokenCount": 698
+  },
+  "id": "30e42091-c549-4f95-acdd-0fe36d6dd695",
+  "invocationId": "e-de58559d-9064-4d3c-ab3b-33a088c1febd",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "longRunningToolIds": [],
+  "timestamp": 1797509204.839076
+}
+
+[tool_response: lookup_test_technique -> {"result": "state-transition: \u0422\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0456\u0432 \u0441\u0442\u0430\u043d\u0456\u0432: \u043f\u043e\u0432\u0435\u0434\u0456\u043d\u043a\u0443 \u0441\u0438\u0441\u0442\u0435\u043c\u0438 \u043c\u043e\u0434\u0435\u043b\u044e\u044e\u0442\u044c \u0434\u0456\u0430\u0433\u0440\u0430\u043c\u043e\u044e \u0430\u0431\u043e \u0442\u0430\u0431\u043b\u0438\u0446\u0435\u044e \u0441\u0442\u0430\u043d\u0456\u0432, \u043f\u0435\u0440\u0435\u0445\u0456\u0434 \u0456\u043d\u0456\u0446\u0456\u044e\u0454 \u043f\u043e\u0434\u0456\u044f (\u043c\u043e\u0436\u043b\u0438\u0432\u0456 \u0443\u043c\u043e\u0432\u0430 guard \u0456 \u0434\u0456\u044f), \u0430 \u0442\u0430\u0431\u043b\u0438\u0446\u044f \u0441\u0442\u0430\u043d\u0456\u0432 \u044f\u0432\u043d\u043e \u043f\u043e\u043a\u0430\u0437\u0443\u0454 \u043d\u0435\u0432\u0430\u043b\u0456\u0434\u043d\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438. \u041a\u0440\u0438\u0442\u0435\u0440\u0456\u0457 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f: \u0443\u0441\u0456 \u0441\u0442\u0430\u043d\u0438, \u0432\u0430\u043b\u0456\u0434\u043d\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438 (0-switch, \u043d\u0430\u0439\u043f\u043e\u0448\u0438\u0440\u0435\u043d\u0456\u0448\u0438\u0439) \u0456 \u0432\u0441\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438 \u0437\u0456 \u0441\u043f\u0440\u043e\u0431\u0430\u043c\u0438 \u043d\u0435\u0432\u0430\u043b\u0456\u0434\u043d\u0438\u0445 (ISTQB CTFL v4.0.1, 4.2.4)."}]
+[tool_response: lookup_test_technique -> {"result": "pairwise: \u041f\u043e\u043f\u0430\u0440\u043d\u0435 \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f: \u043a\u043e\u043c\u0431\u0456\u043d\u0430\u0442\u043e\u0440\u043d\u0430 \u0442\u0435\u0445\u043d\u0456\u043a\u0430, \u0443 \u044f\u043a\u0456\u0439 \u0442\u0435\u0441\u0442\u043e\u0432\u0456 \u0432\u0438\u043f\u0430\u0434\u043a\u0438 \u043e\u0442\u0440\u0438\u043c\u0443\u044e\u0442\u044c, \u043a\u043e\u043c\u0431\u0456\u043d\u0443\u044e\u0447\u0438 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u043a\u043e\u0436\u043d\u043e\u0457 \u043f\u0430\u0440\u0438 \u0432\u0445\u0456\u0434\u043d\u0438\u0445 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0456\u0432; \u0434\u043e \u043a\u043e\u043c\u0431\u0456\u043d\u0430\u0442\u043e\u0440\u043d\u0438\u0445 \u0442\u0435\u0445\u043d\u0456\u043a \u043d\u0430\u043b\u0435\u0436\u0430\u0442\u044c \u0442\u0430\u043a\u043e\u0436 All combinations, Each Choice \u0456 Base Choice, \u0457\u0445 \u0432\u0456\u0434\u043e\u043c\u043e \u0456 \u044f\u043a \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043e\u0440\u0442\u043e\u0433\u043e\u043d\u0430\u043b\u044c\u043d\u0438\u043c\u0438 \u043c\u0430\u0441\u0438\u0432\u0430\u043c\u0438 (OAT) (SWEBOK V4.0a, \u0440\u043e\u0437\u0434. 5, \u043f. 3.1.4)."}]
+{
+  "content": {
+    "parts": [
+      {
+        "functionResponse": {
+          "id": "call_14582481998608784906",
+          "name": "lookup_test_technique",
+          "response": {
+            "result": "state-transition: \u0422\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0456\u0432 \u0441\u0442\u0430\u043d\u0456\u0432: \u043f\u043e\u0432\u0435\u0434\u0456\u043d\u043a\u0443 \u0441\u0438\u0441\u0442\u0435\u043c\u0438 \u043c\u043e\u0434\u0435\u043b\u044e\u044e\u0442\u044c \u0434\u0456\u0430\u0433\u0440\u0430\u043c\u043e\u044e \u0430\u0431\u043e \u0442\u0430\u0431\u043b\u0438\u0446\u0435\u044e \u0441\u0442\u0430\u043d\u0456\u0432, \u043f\u0435\u0440\u0435\u0445\u0456\u0434 \u0456\u043d\u0456\u0446\u0456\u044e\u0454 \u043f\u043e\u0434\u0456\u044f (\u043c\u043e\u0436\u043b\u0438\u0432\u0456 \u0443\u043c\u043e\u0432\u0430 guard \u0456 \u0434\u0456\u044f), \u0430 \u0442\u0430\u0431\u043b\u0438\u0446\u044f \u0441\u0442\u0430\u043d\u0456\u0432 \u044f\u0432\u043d\u043e \u043f\u043e\u043a\u0430\u0437\u0443\u0454 \u043d\u0435\u0432\u0430\u043b\u0456\u0434\u043d\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438. \u041a\u0440\u0438\u0442\u0435\u0440\u0456\u0457 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f: \u0443\u0441\u0456 \u0441\u0442\u0430\u043d\u0438, \u0432\u0430\u043b\u0456\u0434\u043d\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438 (0-switch, \u043d\u0430\u0439\u043f\u043e\u0448\u0438\u0440\u0435\u043d\u0456\u0448\u0438\u0439) \u0456 \u0432\u0441\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438 \u0437\u0456 \u0441\u043f\u0440\u043e\u0431\u0430\u043c\u0438 \u043d\u0435\u0432\u0430\u043b\u0456\u0434\u043d\u0438\u0445 (ISTQB CTFL v4.0.1, 4.2.4)."
+          }
+        }
+      },
+      {
+        "functionResponse": {
+          "id": "call_14582481998608782551",
+          "name": "lookup_test_technique",
+          "response": {
+            "result": "pairwise: \u041f\u043e\u043f\u0430\u0440\u043d\u0435 \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f: \u043a\u043e\u043c\u0431\u0456\u043d\u0430\u0442\u043e\u0440\u043d\u0430 \u0442\u0435\u0445\u043d\u0456\u043a\u0430, \u0443 \u044f\u043a\u0456\u0439 \u0442\u0435\u0441\u0442\u043e\u0432\u0456 \u0432\u0438\u043f\u0430\u0434\u043a\u0438 \u043e\u0442\u0440\u0438\u043c\u0443\u044e\u0442\u044c, \u043a\u043e\u043c\u0431\u0456\u043d\u0443\u044e\u0447\u0438 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u043a\u043e\u0436\u043d\u043e\u0457 \u043f\u0430\u0440\u0438 \u0432\u0445\u0456\u0434\u043d\u0438\u0445 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0456\u0432; \u0434\u043e \u043a\u043e\u043c\u0431\u0456\u043d\u0430\u0442\u043e\u0440\u043d\u0438\u0445 \u0442\u0435\u0445\u043d\u0456\u043a \u043d\u0430\u043b\u0435\u0436\u0430\u0442\u044c \u0442\u0430\u043a\u043e\u0436 All combinations, Each Choice \u0456 Base Choice, \u0457\u0445 \u0432\u0456\u0434\u043e\u043c\u043e \u0456 \u044f\u043a \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043e\u0440\u0442\u043e\u0433\u043e\u043d\u0430\u043b\u044c\u043d\u0438\u043c\u0438 \u043c\u0430\u0441\u0438\u0432\u0430\u043c\u0438 (OAT) (SWEBOK V4.0a, \u0440\u043e\u0437\u0434. 5, \u043f. 3.1.4)."
+          }
+        }
+      }
+    ],
+    "role": "user"
+  },
+  "id": "20ca1995-4c95-4f4a-9917-668b08c5f10a",
+  "invocationId": "e-de58559d-9064-4d3c-ab3b-33a088c1febd",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "timestamp": 1797509204.840891
+}
+Порівняння **тестування переходів станів** та **попарного тестування** на основі перевірених даних:
+
+1. **Суть і моделювання:**
+   * **Тестування переходів станів:** поведінку системи моделюють за допомогою діаграми або таблиці станів. Перехід між станами ініціює подія (можливі також умова guard і дія), при цьому таблиця станів явно показує невалідні переходи (ISTQB CTFL v4.0.1, 4.2.4).
+   * **Попарне тестування:** комбінаторна техніка, у якій тестові випадки формують шляхом комбінування значень кожної пари вхідних параметрів (SWEBOK V4.0a, розд. 5, п. 3.1.4).
+
+2. **Критерії покриття та різновиди:**
+   * **Тестування переходів станів:** критеріями покриття виступають усі стани, валідні переходи (0-switch, який є найпоширенішим), а також усі переходи зі спробами невалідних (ISTQB CTFL v4.0.1, 4.2.4).
+   * **Попарне тестування:** належить до комбінаторних технік (разом із All combinations, Each Choice і Base Choice), які також відомі як тестування ортогональними масивами (OAT) (SWEBOK V4.0a, розд. 5, п. 3.1.4).
+{
+  "modelVersion": "gemini-3.8-flash",
+  "content": {
+    "parts": [
+      {
+        "text": "\u041f\u043e\u0440\u0456\u0432\u043d\u044f\u043d\u043d\u044f **\u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0456\u0432 \u0441\u0442\u0430\u043d\u0456\u0432** \u0442\u0430 **\u043f\u043e\u043f\u0430\u0440\u043d\u043e\u0433\u043e \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f** \u043d\u0430 \u043e\u0441\u043d\u043e\u0432\u0456 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0435\u043d\u0438\u0445 \u0434\u0430\u043d\u0438\u0445:\n\n1. **\u0421\u0443\u0442\u044c \u0456 \u043c\u043e\u0434\u0435\u043b\u044e\u0432\u0430\u043d\u043d\u044f:**\n   * **\u0422\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0456\u0432 \u0441\u0442\u0430\u043d\u0456\u0432:** \u043f\u043e\u0432\u0435\u0434\u0456\u043d\u043a\u0443 \u0441\u0438\u0441\u0442\u0435\u043c\u0438 \u043c\u043e\u0434\u0435\u043b\u044e\u044e\u0442\u044c \u0437\u0430 \u0434\u043e\u043f\u043e\u043c\u043e\u0433\u043e\u044e \u0434\u0456\u0430\u0433\u0440\u0430\u043c\u0438 \u0430\u0431\u043e \u0442\u0430\u0431\u043b\u0438\u0446\u0456 \u0441\u0442\u0430\u043d\u0456\u0432. \u041f\u0435\u0440\u0435\u0445\u0456\u0434 \u043c\u0456\u0436 \u0441\u0442\u0430\u043d\u0430\u043c\u0438 \u0456\u043d\u0456\u0446\u0456\u044e\u0454 \u043f\u043e\u0434\u0456\u044f (\u043c\u043e\u0436\u043b\u0438\u0432\u0456 \u0442\u0430\u043a\u043e\u0436 \u0443\u043c\u043e\u0432\u0430 guard \u0456 \u0434\u0456\u044f), \u043f\u0440\u0438 \u0446\u044c\u043e\u043c\u0443 \u0442\u0430\u0431\u043b\u0438\u0446\u044f \u0441\u0442\u0430\u043d\u0456\u0432 \u044f\u0432\u043d\u043e \u043f\u043e\u043a\u0430\u0437\u0443\u0454 \u043d\u0435\u0432\u0430\u043b\u0456\u0434\u043d\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438 (ISTQB CTFL v4.0.1, 4.2.4).\n   * **\u041f\u043e\u043f\u0430\u0440\u043d\u0435 \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f:** \u043a\u043e\u043c\u0431\u0456\u043d\u0430\u0442\u043e\u0440\u043d\u0430 \u0442\u0435\u0445\u043d\u0456\u043a\u0430, \u0443 \u044f\u043a\u0456\u0439 \u0442\u0435\u0441\u0442\u043e\u0432\u0456 \u0432\u0438\u043f\u0430\u0434\u043a\u0438 \u0444\u043e\u0440\u043c\u0443\u044e\u0442\u044c \u0448\u043b\u044f\u0445\u043e\u043c \u043a\u043e\u043c\u0431\u0456\u043d\u0443\u0432\u0430\u043d\u043d\u044f \u0437\u043d\u0430\u0447\u0435\u043d\u044c \u043a\u043e\u0436\u043d\u043e\u0457 \u043f\u0430\u0440\u0438 \u0432\u0445\u0456\u0434\u043d\u0438\u0445 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0456\u0432 (SWEBOK V4.0a, \u0440\u043e\u0437\u0434. 5, \u043f. 3.1.4).\n\n2. **\u041a\u0440\u0438\u0442\u0435\u0440\u0456\u0457 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f \u0442\u0430 \u0440\u0456\u0437\u043d\u043e\u0432\u0438\u0434\u0438:**\n   * **\u0422\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0456\u0432 \u0441\u0442\u0430\u043d\u0456\u0432:** \u043a\u0440\u0438\u0442\u0435\u0440\u0456\u044f\u043c\u0438 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f \u0432\u0438\u0441\u0442\u0443\u043f\u0430\u044e\u0442\u044c \u0443\u0441\u0456 \u0441\u0442\u0430\u043d\u0438, \u0432\u0430\u043b\u0456\u0434\u043d\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438 (0-switch, \u044f\u043a\u0438\u0439 \u0454 \u043d\u0430\u0439\u043f\u043e\u0448\u0438\u0440\u0435\u043d\u0456\u0448\u0438\u043c), \u0430 \u0442\u0430\u043a\u043e\u0436 \u0443\u0441\u0456 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0438 \u0437\u0456 \u0441\u043f\u0440\u043e\u0431\u0430\u043c\u0438 \u043d\u0435\u0432\u0430\u043b\u0456\u0434\u043d\u0438\u0445 (ISTQB CTFL v4.0.1, 4.2.4).\n   * **\u041f\u043e\u043f\u0430\u0440\u043d\u0435 \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f:** \u043d\u0430\u043b\u0435\u0436\u0438\u0442\u044c \u0434\u043e \u043a\u043e\u043c\u0431\u0456\u043d\u0430\u0442\u043e\u0440\u043d\u0438\u0445 \u0442\u0435\u0445\u043d\u0456\u043a (\u0440\u0430\u0437\u043e\u043c \u0456\u0437 All combinations, Each Choice \u0456 Base Choice), \u044f\u043a\u0456 \u0442\u0430\u043a\u043e\u0436 \u0432\u0456\u0434\u043e\u043c\u0456 \u044f\u043a \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043e\u0440\u0442\u043e\u0433\u043e\u043d\u0430\u043b\u044c\u043d\u0438\u043c\u0438 \u043c\u0430\u0441\u0438\u0432\u0430\u043c\u0438 (OAT) (SWEBOK V4.0a, \u0440\u043e\u0437\u0434. 5, \u043f. 3.1.4).",
+        "thoughtSignature": "Ep8LCpwLAVjVB3ubz1Im3JqyicLWXqOJc3uR2QjuKxjS8jBqGEAvycKRPRFnX3nxQwzxcSWiObUyUTVnVM6FpGPCe3yBLJmf2mn5n7oZJZkEfbs78-EKAaw2h1Ssk9zu6qoQW-4lVmT2pvi48Ap8nGv2BBmM2U0pHXXZ4DNfDSJWUV88azWbUWrkjpcgIAwz7ezQjp4KVIdob-B6J7U0RsmcdiNiMm6jqAXp-XIkE57UdgHotjjlGI11R1dVN2w_3nVTnPiZhjBOxbwXdOxr6_-qhZG50VUCCDVFaQmsvGb7lV00m4TwFZAr29QDf753FZCWUO6rd2KpJXR5zb8jn3UoUuvB55eLUrJJwyzPLDyzCK1UIb0L6tflNXjpcSSjM20MP66KBwERPj00yQTvfWgvkV1EbbMQttjp_pVszafoK8rvjehuQ_Tr8nIHnvqjgHSIY76Ku-7g0gWh9BNIeyZmmNKxpttHOnxAOh53Kc29jFbcLoFUqXoi7djTPzTji-uDphXCC4k88U-xaYIVO-9jYJ3WqZ1O30_EhIGnoOeQ7lq_kwbbzzYMTFWJBU7IrXqy4P6rG4DCsjIh6jQSxy7aBaAMgNnNOafV2zRUi3_7nnWiIXzRnNXWc-qSo7a83-_n8pBtFlUGlkquKDR8rr4Lej4xG3vpaSZKHCFP2Y0782vGmqXkwLBgixrYaLpVaAgwBUnq5PDRBprUorHtd5gdZI-0DbeXluQ8nN09lxXqOaXAZWerFZ_0R9cM8yBp--0_K6nIBalJsmhDYxt9bJkTTkZtuho8guLSR_LnJjDpMaxh_rtw-hIxa1hD2VD9-lYG5nV_Yq7LU9YkeVPJQB_poIANulVOmzpUJ_7YBu690UdIVLJk95HYXrIPZS-xGWxKOaJ0gauRO6AXCPd_cXBAP2yVDRQ6ULxhXwE2PuyS1-okIy1N557X5j5iT37zlqxYuMlew3MEzaadxPK2id66v4UoIBuPJBmjqmoD4W-VC7zonwfnBkD-N219tAvxkS_ik2B6gep7HoYhJyB8qppRBriKUuQiFIzA9mvhlm-Tf1chnrJ2F5wUd6NWgBMv_ZGGjTraC1eB5ekW87zwLp-D291udlnHS6Xp7pVUx66Irg0YS_BjRmBvuYFnjyaqKhYLdbFWUuBiAKf0VsHhy8EhbHl1lnVyfLZH-0a0mlv-G9_HaI_z7JgqlcbQFp0epkV6bXSShxPJcVG-VX9q2d-ZYaMpPk_HN4CrjmlkUq-gW-mUNuIzpHq0X_WLTzRYNtBH5wJZibi5vRCDdGYt1Q67VTZTI7K-sucrAR5vH-Wo_tWIyiKCyduCkCcmcd8c1rH009gMTOimo75cAOcLmNGyvKGnD4BFZxDuqVbV4MdjFTDlPA_97W5JZfzxcu_QEZCNQZYGzRqaxPfHFu5YoMrsFvkjW7APekQhml20Wz7URnfSTP9rG59DSraMGNKnGfF0ceiE_45jvW1hJYR39IJcwt-uRWDAJckREzywVCxSvgr8JTn-S1A_Cxv6Nj0l1sGs0gWC7Atiwy87g5LozUJ3XJmYXVFuDlCqoWXtzmcnRY_KnUgo1JBykXGjAz0-ZdxD_lFY3bKh-y9yP7jPp_QILesjXVItT0Qdtu8vSRDFRt5uQ9lFfvNKHqyLotnGXJiq9pvy8o9zd6tay3Wtr-H-O25pNeoercSES83-gfN92tY4ZqAgcKt0h4fZ6JM3lART76fkLHqIf4GfDkPblywpnXNuDW6hLg6Vbm716kaemSw4kDyoZjCGB0JEJNTw6KJWAaT9A17OduaOb4IrsqAh3iEwdXWM_dFsYTK-d1Ue0YEE0Vau34SuslwIXQBAyF5eUS8T72HP9T4_mLLy71F1yOHIj5FKthL0eV39s48R1yr4cWK6BWlygR3A_u0A8R0="
+      }
+    ],
+    "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+    "candidatesTokenCount": 363,
+    "promptTokenCount": 953,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 953
+      }
+    ],
+    "thoughtsTokenCount": 272,
+    "totalTokenCount": 1588
+  },
+  "id": "7725c759-5c04-4b33-a822-e0fa5ae3e2ae",
+  "invocationId": "e-de58559d-9064-4d3c-ab3b-33a088c1febd",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "timestamp": 1797509209.560729
+}
+
+
+Session: 6e798114-0722-423b-a7a4-eea4b756ed2e
+  Resume with: agents-cli run "<message>" --session-id 6e798114-0722-423b-a7a4-eea4b756ed2e

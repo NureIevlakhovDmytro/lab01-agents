@@ -1,0 +1,129 @@
+$ agents-cli run -v "Опиши техніку дерева класифікації"
+[user]: Опиши техніку дерева класифікації
+[adk_agent]: 
+[tool_call: lookup_test_technique({"name": "classification-tree"})]
+{
+  "modelVersion": "gemini-3.8-flash",
+  "content": {
+    "parts": [
+      {
+        "functionCall": {
+          "id": "call_6118474899866699575",
+          "args": {
+            "name": "classification-tree"
+          },
+          "name": "lookup_test_technique"
+        },
+        "thoughtSignature": "EqwBCqkBAVjVB3tO8VU_7_jurMhQvHXg_cYGlD3yTR7Uh0iXw_y1zHG3tgqNtxvummZMp_MQpk3gaFiO7yISeG8WQigGBYjHPt4ISf0IxQPhv7BMzrun-ZvITPH23AfgBqNBToHwDhV8_D7DgwQQl-EoIsMfMsrMdc6tLMBizJovYNao4BhWS8lJOdKQwwGSwHhJcSiNrd7G5U5p2clLHAiDUgBqBLHFj_gkACkEbw=="
+      }
+    ],
+    "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+    "candidatesTokenCount": 21,
+    "promptTokenCount": 592,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 592
+      }
+    ],
+    "totalTokenCount": 613
+  },
+  "id": "a9dd7d9e-fbbe-40b4-a5eb-199f1383bc63",
+  "invocationId": "e-3498e3e8-bb7e-47c1-a359-50b86f1a22b5",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "longRunningToolIds": [],
+  "timestamp": 1797509218.49958
+}
+
+[tool_response: lookup_test_technique -> {"result": "NOT_FOUND: no verified information about 'classification-tree'."}]
+{
+  "content": {
+    "parts": [
+      {
+        "functionResponse": {
+          "id": "call_6118474899866699575",
+          "name": "lookup_test_technique",
+          "response": {
+            "result": "NOT_FOUND: no verified information about 'classification-tree'."
+          }
+        }
+      }
+    ],
+    "role": "user"
+  },
+  "id": "21f52052-98ba-423e-ab5c-f939a056ebe4",
+  "invocationId": "e-3498e3e8-bb7e-47c1-a359-50b86f1a22b5",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "timestamp": 1797509218.502708
+}
+На жаль, перевірених даних про техніку дерева класифікації (classification tree) у базі немає. 
+
+Відповідно до моїх правил, я не можу добудовувати відповідь із власних знань за відсутності підтверджених даних. У середовищі доступна перевірена інформація про такі техніки:
+- класи еквівалентності (equivalence-partitioning)
+- аналіз межових значень (boundary-value-analysis)
+- таблиці рішень (decision-table)
+- тестування переходів станів (state-transition)
+- попарне тестування (pairwise)
+- тестування на основі прецедентів використання (use-case)
+{
+  "modelVersion": "gemini-3.8-flash",
+  "content": {
+    "parts": [
+      {
+        "text": "\u041d\u0430 \u0436\u0430\u043b\u044c, \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0435\u043d\u0438\u0445 \u0434\u0430\u043d\u0438\u0445 \u043f\u0440\u043e \u0442\u0435\u0445\u043d\u0456\u043a\u0443 \u0434\u0435\u0440\u0435\u0432\u0430 \u043a\u043b\u0430\u0441\u0438\u0444\u0456\u043a\u0430\u0446\u0456\u0457 (classification tree) \u0443 \u0431\u0430\u0437\u0456 \u043d\u0435\u043c\u0430\u0454. \n\n\u0412\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u043d\u043e \u0434\u043e \u043c\u043e\u0457\u0445 \u043f\u0440\u0430\u0432\u0438\u043b, \u044f \u043d\u0435 \u043c\u043e\u0436\u0443 \u0434\u043e\u0431\u0443\u0434\u043e\u0432\u0443\u0432\u0430\u0442\u0438 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u044c \u0456\u0437 \u0432\u043b\u0430\u0441\u043d\u0438\u0445 \u0437\u043d\u0430\u043d\u044c \u0437\u0430 \u0432\u0456\u0434\u0441\u0443\u0442\u043d\u043e\u0441\u0442\u0456 \u043f\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043d\u0438\u0445 \u0434\u0430\u043d\u0438\u0445. \u0423 \u0441\u0435\u0440\u0435\u0434\u043e\u0432\u0438\u0449\u0456 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0435\u043d\u0430 \u0456\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0456\u044f \u043f\u0440\u043e \u0442\u0430\u043a\u0456 \u0442\u0435\u0445\u043d\u0456\u043a\u0438:\n- \u043a\u043b\u0430\u0441\u0438 \u0435\u043a\u0432\u0456\u0432\u0430\u043b\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u0456 (equivalence-partitioning)\n- \u0430\u043d\u0430\u043b\u0456\u0437 \u043c\u0435\u0436\u043e\u0432\u0438\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u044c (boundary-value-analysis)\n- \u0442\u0430\u0431\u043b\u0438\u0446\u0456 \u0440\u0456\u0448\u0435\u043d\u044c (decision-table)\n- \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0456\u0432 \u0441\u0442\u0430\u043d\u0456\u0432 (state-transition)\n- \u043f\u043e\u043f\u0430\u0440\u043d\u0435 \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f (pairwise)\n- \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043d\u0430 \u043e\u0441\u043d\u043e\u0432\u0456 \u043f\u0440\u0435\u0446\u0435\u0434\u0435\u043d\u0442\u0456\u0432 \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043d\u044f (use-case)",
+        "thoughtSignature": "EqwBCqkBAVjVB3vsGxDqD9UHf3_Q_oW-cnIfgc3ENjDgN9uQ-2j2ZDlPCbyOfBUtkxxhBI5L77uND_8NO6wnGsq9gd7cm_5GpeTwuKx52QFo2Tmy5GyT5nmIC9VfspiQN72wuvAFFhE0KYbXWEeBp054GCDI3kSxL1FhE146pcq0iVuRCImbxstbAxNOnYWLKOAYRZr4fhV59iQ1srUHaMnkJ0G5BSuDM3dot_4GTg=="
+      }
+    ],
+    "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+    "candidatesTokenCount": 161,
+    "promptTokenCount": 642,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 642
+      }
+    ],
+    "totalTokenCount": 803
+  },
+  "id": "0b31ccb3-57ee-4633-9b95-4d2b0746f4f3",
+  "invocationId": "e-3498e3e8-bb7e-47c1-a359-50b86f1a22b5",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "timestamp": 1797509221.478681
+}
+
+
+Session: a5583e2c-4a29-4c97-a786-baa4fcd61b50
+  Resume with: agents-cli run "<message>" --session-id a5583e2c-4a29-4c97-a786-baa4fcd61b50

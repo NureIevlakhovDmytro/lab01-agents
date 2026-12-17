@@ -1,0 +1,547 @@
+  ▸ uv sync --dev --extra lint
+Resolved 183 packages in 16ms
+   Building adk-agent @ file:///Users/dyevlakhov/ai-agents/lab01-agents/adk-agent
+      Built adk-agent @ file:///Users/dyevlakhov/ai-agents/lab01-agents/adk-agent
+Prepared 1 package in 500ms
+Uninstalled 1 package in 1ms
+Installed 1 package in 3ms
+ ~ adk-agent==0.1.0 (from file:///Users/dyevlakhov/ai-agents/lab01-agents/adk-agent)
+  ▸ uv run ruff check .
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/agent.py:31:29
+   |
+29 |    згаданої техніки окремо.
+30 | 2. Якщо результат інструмента починається з NOT_FOUND, прямо скажи, що
+31 |    перевірених даних немає, і не добудовуй відповідь із власних знань.
+   |                             ^
+32 | 3. У відповіді про конкретні техніки використовуй лише факти з результатів
+33 |    інструмента і зберігай посилання на джерело в дужках.
+   |
+
+RUF001 String contains ambiguous `У` (CYRILLIC CAPITAL LETTER U). Did you mean `Y` (LATIN CAPITAL LETTER Y)?
+  --> app/agent.py:32:4
+   |
+30 | 2. Якщо результат інструмента починається з NOT_FOUND, прямо скажи, що
+31 |    перевірених даних немає, і не добудовуй відповідь із власних знань.
+32 | 3. У відповіді про конкретні техніки використовуй лише факти з результатів
+   |    ^
+33 |    інструмента і зберігай посилання на джерело в дужках.
+34 | 4. На загальні питання (що таке тест-дизайн взагалі) відповідай коротко без
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/agent.py:33:16
+   |
+31 |    перевірених даних немає, і не добудовуй відповідь із власних знань.
+32 | 3. У відповіді про конкретні техніки використовуй лише факти з результатів
+33 |    інструмента і зберігай посилання на джерело в дужках.
+   |                ^
+34 | 4. На загальні питання (що таке тест-дизайн взагалі) відповідай коротко без
+35 |    інструмента і зазнач, що відповідь не спирається на перевірені дані.
+   |
+
+RUF001 String contains ambiguous `Н` (CYRILLIC CAPITAL LETTER EN). Did you mean `H` (LATIN CAPITAL LETTER H)?
+  --> app/agent.py:34:4
+   |
+32 | 3. У відповіді про конкретні техніки використовуй лише факти з результатів
+33 |    інструмента і зберігай посилання на джерело в дужках.
+34 | 4. На загальні питання (що таке тест-дизайн взагалі) відповідай коротко без
+   |    ^
+35 |    інструмента і зазнач, що відповідь не спирається на перевірені дані.
+36 | 5. Не викликай інструмент повторно з тим самим аргументом.
+   |
+
+RUF001 String contains ambiguous `а` (CYRILLIC SMALL LETTER A). Did you mean `a` (LATIN SMALL LETTER A)?
+  --> app/agent.py:34:5
+   |
+32 | 3. У відповіді про конкретні техніки використовуй лише факти з результатів
+33 |    інструмента і зберігай посилання на джерело в дужках.
+34 | 4. На загальні питання (що таке тест-дизайн взагалі) відповідай коротко без
+   |     ^
+35 |    інструмента і зазнач, що відповідь не спирається на перевірені дані.
+36 | 5. Не викликай інструмент повторно з тим самим аргументом.
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/agent.py:35:16
+   |
+33 |    інструмента і зберігай посилання на джерело в дужках.
+34 | 4. На загальні питання (що таке тест-дизайн взагалі) відповідай коротко без
+35 |    інструмента і зазнач, що відповідь не спирається на перевірені дані.
+   |                ^
+36 | 5. Не викликай інструмент повторно з тим самим аргументом.
+   |
+
+RUF001 String contains ambiguous `Н` (CYRILLIC CAPITAL LETTER EN). Did you mean `H` (LATIN CAPITAL LETTER H)?
+  --> app/agent.py:36:4
+   |
+34 | 4. На загальні питання (що таке тест-дизайн взагалі) відповідай коротко без
+35 |    інструмента і зазнач, що відповідь не спирається на перевірені дані.
+36 | 5. Не викликай інструмент повторно з тим самим аргументом.
+   |    ^
+37 |
+38 | LIMITATIONS: не виконуй дій, для яких немає інструментів; не вигадуй джерел,
+   |
+
+RUF001 String contains ambiguous `е` (CYRILLIC SMALL LETTER IE). Did you mean `e` (LATIN SMALL LETTER E)?
+  --> app/agent.py:36:5
+   |
+34 | 4. На загальні питання (що таке тест-дизайн взагалі) відповідай коротко без
+35 |    інструмента і зазнач, що відповідь не спирається на перевірені дані.
+36 | 5. Не викликай інструмент повторно з тим самим аргументом.
+   |     ^
+37 |
+38 | LIMITATIONS: не виконуй дій, для яких немає інструментів; не вигадуй джерел,
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/agent.py:39:25
+   |
+38 | LIMITATIONS: не виконуй дій, для яких немає інструментів; не вигадуй джерел,
+39 | прикладів зі стандартів і технік, яких немає в середовищі.
+   |                         ^
+40 | """
+   |
+
+RUF003 Comment contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/agent.py:51:34
+   |
+49 |     instruction=INSTRUCTION,
+50 |     tools=[lookup_test_technique],
+51 |     # Однаково з власним агентом і one-shot
+   |                                  ^
+52 |     generate_content_config=types.GenerateContentConfig(
+53 |         thinking_config=types.ThinkingConfig(thinking_level="low"),
+   |
+
+RUF002 Docstring contains ambiguous `у` (CYRILLIC SMALL LETTER U). Did you mean `y` (LATIN SMALL LETTER Y)?
+  --> app/environment.py:11:33
+   |
+ 9 |   3.1 Specification-Based Techniques: 3.1.4 Combinatorial Test Techniques
+10 |   (pair-wise testing), 3.1.8 Scenario-Based Testing.
+11 | Витяги з цих розділів збережено у report/sources-extract.txt.
+   |                                 ^
+12 | """
+   |
+
+RUF001 String contains ambiguous `у` (CYRILLIC SMALL LETTER U). Did you mean `y` (LATIN SMALL LETTER Y)?
+  --> app/environment.py:16:63
+   |
+14 | TECHNIQUES: dict[str, str] = {
+15 |     "equivalence-partitioning": (
+16 |         "Класи еквівалентності (EP): дані поділяють на класи, усі елементи "
+   |                                                               ^
+17 |         "кожного з яких тестований об'єкт має обробляти однаково, тому "
+18 |         "достатньо одного тесту на клас; класи не перетинаються і бувають "
+   |
+
+RUF001 String contains ambiguous `с` (CYRILLIC SMALL LETTER ES). Did you mean `c` (LATIN SMALL LETTER C)?
+  --> app/environment.py:16:64
+   |
+14 | TECHNIQUES: dict[str, str] = {
+15 |     "equivalence-partitioning": (
+16 |         "Класи еквівалентності (EP): дані поділяють на класи, усі елементи "
+   |                                                                ^
+17 |         "кожного з яких тестований об'єкт має обробляти однаково, тому "
+18 |         "достатньо одного тесту на клас; класи не перетинаються і бувають "
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:16:65
+   |
+14 | TECHNIQUES: dict[str, str] = {
+15 |     "equivalence-partitioning": (
+16 |         "Класи еквівалентності (EP): дані поділяють на класи, усі елементи "
+   |                                                                 ^
+17 |         "кожного з яких тестований об'єкт має обробляти однаково, тому "
+18 |         "достатньо одного тесту на клас; класи не перетинаються і бувають "
+   |
+
+RUF001 String contains ambiguous `о` (CYRILLIC SMALL LETTER O). Did you mean `o` (LATIN SMALL LETTER O)?
+  --> app/environment.py:17:36
+   |
+15 |     "equivalence-partitioning": (
+16 |         "Класи еквівалентності (EP): дані поділяють на класи, усі елементи "
+17 |         "кожного з яких тестований об'єкт має обробляти однаково, тому "
+   |                                    ^
+18 |         "достатньо одного тесту на клас; класи не перетинаються і бувають "
+19 |         "валідними та невалідними. Елементи покриття – класи еквівалентності, "
+   |
+
+RUF001 String contains ambiguous `б` (CYRILLIC SMALL LETTER BE). Did you mean `6` (DIGIT SIX)?
+  --> app/environment.py:17:37
+   |
+15 |     "equivalence-partitioning": (
+16 |         "Класи еквівалентності (EP): дані поділяють на класи, усі елементи "
+17 |         "кожного з яких тестований об'єкт має обробляти однаково, тому "
+   |                                     ^
+18 |         "достатньо одного тесту на клас; класи не перетинаються і бувають "
+19 |         "валідними та невалідними. Елементи покриття – класи еквівалентності, "
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:18:65
+   |
+16 |         "Класи еквівалентності (EP): дані поділяють на класи, усі елементи "
+17 |         "кожного з яких тестований об'єкт має обробляти однаково, тому "
+18 |         "достатньо одного тесту на клас; класи не перетинаються і бувають "
+   |                                                                 ^
+19 |         "валідними та невалідними. Елементи покриття – класи еквівалентності, "
+20 |         "100 % покриття вимагає хоча б раз виконати кожен клас, зокрема невалідні "
+   |
+
+RUF001 String contains ambiguous `–` (EN DASH). Did you mean `-` (HYPHEN-MINUS)?
+  --> app/environment.py:19:54
+   |
+17 |         "кожного з яких тестований об'єкт має обробляти однаково, тому "
+18 |         "достатньо одного тесту на клас; класи не перетинаються і бувають "
+19 |         "валідними та невалідними. Елементи покриття – класи еквівалентності, "
+   |                                                      ^
+20 |         "100 % покриття вимагає хоча б раз виконати кожен клас, зокрема невалідні "
+21 |         "(ISTQB CTFL v4.0.1, 4.2.1)."
+   |
+
+RUF001 String contains ambiguous `б` (CYRILLIC SMALL LETTER BE). Did you mean `6` (DIGIT SIX)?
+  --> app/environment.py:20:38
+   |
+18 |         "достатньо одного тесту на клас; класи не перетинаються і бувають "
+19 |         "валідними та невалідними. Елементи покриття – класи еквівалентності, "
+20 |         "100 % покриття вимагає хоча б раз виконати кожен клас, зокрема невалідні "
+   |                                      ^
+21 |         "(ISTQB CTFL v4.0.1, 4.2.1)."
+22 |     ),
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:25:27
+   |
+23 |     "boundary-value-analysis": (
+24 |         "Аналіз граничних значень (BVA): перевіряє межі класів еквівалентності, "
+25 |         "тобто мінімальне і максимальне значення класу, тому застосовний лише "
+   |                           ^
+26 |         "до впорядкованих класів; розробники частіше помиляються саме на межах. "
+27 |         "У 2-значному варіанті елементи покриття – граничне значення і найближчий "
+   |
+
+RUF001 String contains ambiguous `У` (CYRILLIC CAPITAL LETTER U). Did you mean `Y` (LATIN CAPITAL LETTER Y)?
+  --> app/environment.py:27:10
+   |
+25 |         "тобто мінімальне і максимальне значення класу, тому застосовний лише "
+26 |         "до впорядкованих класів; розробники частіше помиляються саме на межах. "
+27 |         "У 2-значному варіанті елементи покриття – граничне значення і найближчий "
+   |          ^
+28 |         "сусід із суміжного класу, у 3-значному – граничне значення і обидва "
+29 |         "сусіди (ISTQB CTFL v4.0.1, 4.2.2)."
+   |
+
+RUF001 String contains ambiguous `–` (EN DASH). Did you mean `-` (HYPHEN-MINUS)?
+  --> app/environment.py:27:50
+   |
+25 |         "тобто мінімальне і максимальне значення класу, тому застосовний лише "
+26 |         "до впорядкованих класів; розробники частіше помиляються саме на межах. "
+27 |         "У 2-значному варіанті елементи покриття – граничне значення і найближчий "
+   |                                                  ^
+28 |         "сусід із суміжного класу, у 3-значному – граничне значення і обидва "
+29 |         "сусіди (ISTQB CTFL v4.0.1, 4.2.2)."
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:27:70
+   |
+25 |         "тобто мінімальне і максимальне значення класу, тому застосовний лише "
+26 |         "до впорядкованих класів; розробники частіше помиляються саме на межах. "
+27 |         "У 2-значному варіанті елементи покриття – граничне значення і найближчий "
+   |                                                                      ^
+28 |         "сусід із суміжного класу, у 3-значному – граничне значення і обидва "
+29 |         "сусіди (ISTQB CTFL v4.0.1, 4.2.2)."
+   |
+
+RUF001 String contains ambiguous `у` (CYRILLIC SMALL LETTER U). Did you mean `y` (LATIN SMALL LETTER Y)?
+  --> app/environment.py:28:36
+   |
+26 |         "до впорядкованих класів; розробники частіше помиляються саме на межах. "
+27 |         "У 2-значному варіанті елементи покриття – граничне значення і найближчий "
+28 |         "сусід із суміжного класу, у 3-значному – граничне значення і обидва "
+   |                                    ^
+29 |         "сусіди (ISTQB CTFL v4.0.1, 4.2.2)."
+30 |     ),
+   |
+
+RUF001 String contains ambiguous `–` (EN DASH). Did you mean `-` (HYPHEN-MINUS)?
+  --> app/environment.py:28:49
+   |
+26 |         "до впорядкованих класів; розробники частіше помиляються саме на межах. "
+27 |         "У 2-значному варіанті елементи покриття – граничне значення і найближчий "
+28 |         "сусід із суміжного класу, у 3-значному – граничне значення і обидва "
+   |                                                 ^
+29 |         "сусіди (ISTQB CTFL v4.0.1, 4.2.2)."
+30 |     ),
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:28:69
+   |
+26 |         "до впорядкованих класів; розробники частіше помиляються саме на межах. "
+27 |         "У 2-значному варіанті елементи покриття – граничне значення і найближчий "
+28 |         "сусід із суміжного класу, у 3-значному – граничне значення і обидва "
+   |                                                                     ^
+29 |         "сусіди (ISTQB CTFL v4.0.1, 4.2.2)."
+30 |     ),
+   |
+
+RUF001 String contains ambiguous `–` (EN DASH). Did you mean `-` (HYPHEN-MINUS)?
+  --> app/environment.py:33:78
+   |
+31 |     "decision-table": (
+32 |         "Таблиці рішень: тестують реалізацію вимог, за якими різні комбінації "
+33 |         "умов дають різні результати, наприклад бізнес-правил; рядки таблиці – "
+   |                                                                              ^
+34 |         "умови та дії, кожен стовпець – правило з унікальною комбінацією умов. "
+35 |         "Елементи покриття – стовпці з досяжними комбінаціями умов, а кількість "
+   |
+
+RUF001 String contains ambiguous `–` (EN DASH). Did you mean `-` (HYPHEN-MINUS)?
+  --> app/environment.py:34:39
+   |
+32 |         "Таблиці рішень: тестують реалізацію вимог, за якими різні комбінації "
+33 |         "умов дають різні результати, наприклад бізнес-правил; рядки таблиці – "
+34 |         "умови та дії, кожен стовпець – правило з унікальною комбінацією умов. "
+   |                                       ^
+35 |         "Елементи покриття – стовпці з досяжними комбінаціями умов, а кількість "
+36 |         "правил зростає експоненційно з кількістю умов (ISTQB CTFL v4.0.1, 4.2.3)."
+   |
+
+RUF001 String contains ambiguous `–` (EN DASH). Did you mean `-` (HYPHEN-MINUS)?
+  --> app/environment.py:35:28
+   |
+33 |         "умов дають різні результати, наприклад бізнес-правил; рядки таблиці – "
+34 |         "умови та дії, кожен стовпець – правило з унікальною комбінацією умов. "
+35 |         "Елементи покриття – стовпці з досяжними комбінаціями умов, а кількість "
+   |                            ^
+36 |         "правил зростає експоненційно з кількістю умов (ISTQB CTFL v4.0.1, 4.2.3)."
+37 |     ),
+   |
+
+RUF001 String contains ambiguous `а` (CYRILLIC SMALL LETTER A). Did you mean `a` (LATIN SMALL LETTER A)?
+  --> app/environment.py:35:69
+   |
+33 |         "умов дають різні результати, наприклад бізнес-правил; рядки таблиці – "
+34 |         "умови та дії, кожен стовпець – правило з унікальною комбінацією умов. "
+35 |         "Елементи покриття – стовпці з досяжними комбінаціями умов, а кількість "
+   |                                                                     ^
+36 |         "правил зростає експоненційно з кількістю умов (ISTQB CTFL v4.0.1, 4.2.3)."
+37 |     ),
+   |
+
+RUF001 String contains ambiguous `а` (CYRILLIC SMALL LETTER A). Did you mean `a` (LATIN SMALL LETTER A)?
+  --> app/environment.py:39:77
+   |
+37 |     ),
+38 |     "state-transition": (
+39 |         "Тестування переходів станів: поведінку системи моделюють діаграмою або "
+   |                                                                             ^
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+   |
+
+RUF001 String contains ambiguous `б` (CYRILLIC SMALL LETTER BE). Did you mean `6` (DIGIT SIX)?
+  --> app/environment.py:39:78
+   |
+37 |     ),
+38 |     "state-transition": (
+39 |         "Тестування переходів станів: поведінку системи моделюють діаграмою або "
+   |                                                                              ^
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+   |
+
+RUF001 String contains ambiguous `о` (CYRILLIC SMALL LETTER O). Did you mean `o` (LATIN SMALL LETTER O)?
+  --> app/environment.py:39:79
+   |
+37 |     ),
+38 |     "state-transition": (
+39 |         "Тестування переходів станів: поведінку системи моделюють діаграмою або "
+   |                                                                               ^
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:40:70
+   |
+38 |     "state-transition": (
+39 |         "Тестування переходів станів: поведінку системи моделюють діаграмою або "
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+   |                                                                      ^
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+42 |         "стани, валідні переходи (0-switch, найпоширеніший) і всі переходи "
+   |
+
+RUF001 String contains ambiguous `а` (CYRILLIC SMALL LETTER A). Did you mean `a` (LATIN SMALL LETTER A)?
+  --> app/environment.py:40:78
+   |
+38 |     "state-transition": (
+39 |         "Тестування переходів станів: поведінку системи моделюють діаграмою або "
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+   |                                                                              ^
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+42 |         "стани, валідні переходи (0-switch, найпоширеніший) і всі переходи "
+   |
+
+RUF001 String contains ambiguous `у` (CYRILLIC SMALL LETTER U). Did you mean `y` (LATIN SMALL LETTER Y)?
+  --> app/environment.py:41:77
+   |
+39 |         "Тестування переходів станів: поведінку системи моделюють діаграмою або "
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+   |                                                                             ^
+42 |         "стани, валідні переходи (0-switch, найпоширеніший) і всі переходи "
+43 |         "зі спробами невалідних (ISTQB CTFL v4.0.1, 4.2.4)."
+   |
+
+RUF001 String contains ambiguous `с` (CYRILLIC SMALL LETTER ES). Did you mean `c` (LATIN SMALL LETTER C)?
+  --> app/environment.py:41:78
+   |
+39 |         "Тестування переходів станів: поведінку системи моделюють діаграмою або "
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+   |                                                                              ^
+42 |         "стани, валідні переходи (0-switch, найпоширеніший) і всі переходи "
+43 |         "зі спробами невалідних (ISTQB CTFL v4.0.1, 4.2.4)."
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:41:79
+   |
+39 |         "Тестування переходів станів: поведінку системи моделюють діаграмою або "
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+   |                                                                               ^
+42 |         "стани, валідні переходи (0-switch, найпоширеніший) і всі переходи "
+43 |         "зі спробами невалідних (ISTQB CTFL v4.0.1, 4.2.4)."
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:42:61
+   |
+40 |         "таблицею станів, перехід ініціює подія (можливі умова guard і дія), а "
+41 |         "таблиця станів явно показує невалідні переходи. Критерії покриття: усі "
+42 |         "стани, валідні переходи (0-switch, найпоширеніший) і всі переходи "
+   |                                                             ^
+43 |         "зі спробами невалідних (ISTQB CTFL v4.0.1, 4.2.4)."
+44 |     ),
+   |
+
+RUF001 String contains ambiguous `у` (CYRILLIC SMALL LETTER U). Did you mean `y` (LATIN SMALL LETTER Y)?
+  --> app/environment.py:46:52
+   |
+44 |     ),
+45 |     "pairwise": (
+46 |         "Попарне тестування: комбінаторна техніка, у якій тестові випадки "
+   |                                                    ^
+47 |         "отримують, комбінуючи значення кожної пари вхідних параметрів; до "
+48 |         "комбінаторних технік належать також All combinations, Each Choice і "
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:48:76
+   |
+46 |         "Попарне тестування: комбінаторна техніка, у якій тестові випадки "
+47 |         "отримують, комбінуючи значення кожної пари вхідних параметрів; до "
+48 |         "комбінаторних технік належать також All combinations, Each Choice і "
+   |                                                                            ^
+49 |         "Base Choice, їх відомо і як тестування ортогональними масивами (OAT) "
+50 |         "(SWEBOK V4.0a, розд. 5, п. 3.1.4)."
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:49:33
+   |
+47 |         "отримують, комбінуючи значення кожної пари вхідних параметрів; до "
+48 |         "комбінаторних технік належать також All combinations, Each Choice і "
+49 |         "Base Choice, їх відомо і як тестування ортогональними масивами (OAT) "
+   |                                 ^
+50 |         "(SWEBOK V4.0a, розд. 5, п. 3.1.4)."
+51 |     ),
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:56:33
+   |
+54 |         "для валідації вимог, перевірки їх узгодженості та генерування тестів "
+55 |         "поведінки системи; кожна послідовність дій моделі робочого процесу "
+56 |         "утворює один сценарій, і тестують як типові, так і альтернативні "
+   |                                 ^
+57 |         "сценарії (SWEBOK V4.0a, розд. 5, п. 3.1.8). У ISTQB CTFL v4.0 use case testing "
+58 |         "вилучено з базового рівня, воно залишилося в Advanced Test Analyst."
+   |
+
+RUF001 String contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:56:59
+   |
+54 |         "для валідації вимог, перевірки їх узгодженості та генерування тестів "
+55 |         "поведінки системи; кожна послідовність дій моделі робочого процесу "
+56 |         "утворює один сценарій, і тестують як типові, так і альтернативні "
+   |                                                           ^
+57 |         "сценарії (SWEBOK V4.0a, розд. 5, п. 3.1.8). У ISTQB CTFL v4.0 use case testing "
+58 |         "вилучено з базового рівня, воно залишилося в Advanced Test Analyst."
+   |
+
+RUF001 String contains ambiguous `У` (CYRILLIC CAPITAL LETTER U). Did you mean `Y` (LATIN CAPITAL LETTER Y)?
+  --> app/environment.py:57:54
+   |
+55 |         "поведінки системи; кожна послідовність дій моделі робочого процесу "
+56 |         "утворює один сценарій, і тестують як типові, так і альтернативні "
+57 |         "сценарії (SWEBOK V4.0a, розд. 5, п. 3.1.8). У ISTQB CTFL v4.0 use case testing "
+   |                                                      ^
+58 |         "вилучено з базового рівня, воно залишилося в Advanced Test Analyst."
+59 |     ),
+   |
+
+RUF003 Comment contains ambiguous `і` (CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I). Did you mean `i` (LATIN SMALL LETTER I)?
+  --> app/environment.py:62:21
+   |
+60 | }
+61 |
+62 | # Поширені синоніми і скорочення, якими модель або користувач називають техніки
+   |                     ^
+63 | ALIASES: dict[str, str] = {
+64 |     "ep": "equivalence-partitioning",
+   |
+
+RUF003 Comment contains ambiguous `а` (CYRILLIC SMALL LETTER A). Did you mean `a` (LATIN SMALL LETTER A)?
+  --> app/environment.py:62:48
+   |
+60 | }
+61 |
+62 | # Поширені синоніми і скорочення, якими модель або користувач називають техніки
+   |                                                ^
+63 | ALIASES: dict[str, str] = {
+64 |     "ep": "equivalence-partitioning",
+   |
+
+RUF003 Comment contains ambiguous `б` (CYRILLIC SMALL LETTER BE). Did you mean `6` (DIGIT SIX)?
+  --> app/environment.py:62:49
+   |
+60 | }
+61 |
+62 | # Поширені синоніми і скорочення, якими модель або користувач називають техніки
+   |                                                 ^
+63 | ALIASES: dict[str, str] = {
+64 |     "ep": "equivalence-partitioning",
+   |
+
+RUF003 Comment contains ambiguous `о` (CYRILLIC SMALL LETTER O). Did you mean `o` (LATIN SMALL LETTER O)?
+  --> app/environment.py:62:50
+   |
+60 | }
+61 |
+62 | # Поширені синоніми і скорочення, якими модель або користувач називають техніки
+   |                                                  ^
+63 | ALIASES: dict[str, str] = {
+64 |     "ep": "equivalence-partitioning",
+   |
+
+Found 49 errors.
+agents-cli v1.18.0
+❌ Error: Ruff check failed (exit code 1)

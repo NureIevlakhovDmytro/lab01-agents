@@ -1,0 +1,127 @@
+$ agents-cli run -v "Чим відрізняються 2-значний і 3-значний аналіз граничних значень?"
+[user]: Чим відрізняються 2-значний і 3-значний аналіз граничних значень?
+[adk_agent]: 
+[tool_call: lookup_test_technique({"name": "boundary-value-analysis"})]
+{
+  "modelVersion": "gemini-3.8-flash",
+  "content": {
+    "parts": [
+      {
+        "functionCall": {
+          "id": "call_11174664125804022241",
+          "args": {
+            "name": "boundary-value-analysis"
+          },
+          "name": "lookup_test_technique"
+        },
+        "thoughtSignature": "Eo8DCowDAVjVB3vUUsEiaxSQXBLdFVFa2nJ1UUFHRG5ZxX-YmAGHmZ9Pbwd4uv_OASU7LGdaeVKotJe597C-rGBgT2_mws6zDvEbvu-vLxnj9YMxhEED8hHpfdU6jgewn96k6ZkeDcuQQlSi83ppIs7G4cchngDbBl2D-F4eNrHcpgoF8bJyVKmwZgnfjWLW3zVJ_NGknTSnIIkf7CboMj6DrY5_d5qQtHf8Omv591srAD1j7ldyBUS0fCfXQkTeItB-2_TNcP170_XASCAB0jydQ7P1kj4H7k5VR8j4P9aUFmT37i3T4_7R3JA3EFoxse1cyFoSaKA28pfT59vXr4fJpgziESjEdO5xc3uWh5NP1oFFILNwKOvxDAjVPWYD5wQTpyOeWAMjWdYRwuQdAQemk-YGuKMVWNJV945liD2nQCp8gNtjINTXpwtppOYT-wSHMyRQYH5XgTn0r9UBSCMWeE3F99m3g4iLnIE1R_Mn5G8CDJXEZpeqPZ0wmMFeRHnxBFZAh2k5dN_RtWNQ8Gtc"
+      }
+    ],
+    "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+    "candidatesTokenCount": 23,
+    "promptTokenCount": 607,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 607
+      }
+    ],
+    "thoughtsTokenCount": 60,
+    "totalTokenCount": 690
+  },
+  "id": "9f3d8227-fe6b-45f0-b492-f2dbabf6d18f",
+  "invocationId": "e-1aee56f5-08f4-48b4-8213-e61ec0befea4",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "longRunningToolIds": [],
+  "timestamp": 1797509231.785195
+}
+
+[tool_response: lookup_test_technique -> {"result": "boundary-value-analysis: \u0410\u043d\u0430\u043b\u0456\u0437 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0438\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u044c (BVA): \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u0454 \u043c\u0435\u0436\u0456 \u043a\u043b\u0430\u0441\u0456\u0432 \u0435\u043a\u0432\u0456\u0432\u0430\u043b\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u0456, \u0442\u043e\u0431\u0442\u043e \u043c\u0456\u043d\u0456\u043c\u0430\u043b\u044c\u043d\u0435 \u0456 \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u043a\u043b\u0430\u0441\u0443, \u0442\u043e\u043c\u0443 \u0437\u0430\u0441\u0442\u043e\u0441\u043e\u0432\u043d\u0438\u0439 \u043b\u0438\u0448\u0435 \u0434\u043e \u0432\u043f\u043e\u0440\u044f\u0434\u043a\u043e\u0432\u0430\u043d\u0438\u0445 \u043a\u043b\u0430\u0441\u0456\u0432; \u0440\u043e\u0437\u0440\u043e\u0431\u043d\u0438\u043a\u0438 \u0447\u0430\u0441\u0442\u0456\u0448\u0435 \u043f\u043e\u043c\u0438\u043b\u044f\u044e\u0442\u044c\u0441\u044f \u0441\u0430\u043c\u0435 \u043d\u0430 \u043c\u0435\u0436\u0430\u0445. \u0423 2-\u0437\u043d\u0430\u0447\u043d\u043e\u043c\u0443 \u0432\u0430\u0440\u0456\u0430\u043d\u0442\u0456 \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0438 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f \u2013 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u0456 \u043d\u0430\u0439\u0431\u043b\u0438\u0436\u0447\u0438\u0439 \u0441\u0443\u0441\u0456\u0434 \u0456\u0437 \u0441\u0443\u043c\u0456\u0436\u043d\u043e\u0433\u043e \u043a\u043b\u0430\u0441\u0443, \u0443 3-\u0437\u043d\u0430\u0447\u043d\u043e\u043c\u0443 \u2013 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u0456 \u043e\u0431\u0438\u0434\u0432\u0430 \u0441\u0443\u0441\u0456\u0434\u0438 (ISTQB CTFL v4.0.1, 4.2.2)."}]
+{
+  "content": {
+    "parts": [
+      {
+        "functionResponse": {
+          "id": "call_11174664125804022241",
+          "name": "lookup_test_technique",
+          "response": {
+            "result": "boundary-value-analysis: \u0410\u043d\u0430\u043b\u0456\u0437 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0438\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u044c (BVA): \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u0454 \u043c\u0435\u0436\u0456 \u043a\u043b\u0430\u0441\u0456\u0432 \u0435\u043a\u0432\u0456\u0432\u0430\u043b\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u0456, \u0442\u043e\u0431\u0442\u043e \u043c\u0456\u043d\u0456\u043c\u0430\u043b\u044c\u043d\u0435 \u0456 \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u043a\u043b\u0430\u0441\u0443, \u0442\u043e\u043c\u0443 \u0437\u0430\u0441\u0442\u043e\u0441\u043e\u0432\u043d\u0438\u0439 \u043b\u0438\u0448\u0435 \u0434\u043e \u0432\u043f\u043e\u0440\u044f\u0434\u043a\u043e\u0432\u0430\u043d\u0438\u0445 \u043a\u043b\u0430\u0441\u0456\u0432; \u0440\u043e\u0437\u0440\u043e\u0431\u043d\u0438\u043a\u0438 \u0447\u0430\u0441\u0442\u0456\u0448\u0435 \u043f\u043e\u043c\u0438\u043b\u044f\u044e\u0442\u044c\u0441\u044f \u0441\u0430\u043c\u0435 \u043d\u0430 \u043c\u0435\u0436\u0430\u0445. \u0423 2-\u0437\u043d\u0430\u0447\u043d\u043e\u043c\u0443 \u0432\u0430\u0440\u0456\u0430\u043d\u0442\u0456 \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0438 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f \u2013 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u0456 \u043d\u0430\u0439\u0431\u043b\u0438\u0436\u0447\u0438\u0439 \u0441\u0443\u0441\u0456\u0434 \u0456\u0437 \u0441\u0443\u043c\u0456\u0436\u043d\u043e\u0433\u043e \u043a\u043b\u0430\u0441\u0443, \u0443 3-\u0437\u043d\u0430\u0447\u043d\u043e\u043c\u0443 \u2013 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u0456 \u043e\u0431\u0438\u0434\u0432\u0430 \u0441\u0443\u0441\u0456\u0434\u0438 (ISTQB CTFL v4.0.1, 4.2.2)."
+          }
+        }
+      }
+    ],
+    "role": "user"
+  },
+  "id": "127deabd-0a1a-4f37-8076-0582fad55a6f",
+  "invocationId": "e-1aee56f5-08f4-48b4-8213-e61ec0befea4",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "timestamp": 1797509231.787198
+}
+Відповідно до перевірених даних, відмінність між 2-значним і 3-значним аналізом граничних значень полягає у виборі елементів покриття для межі:
+
+* **У 2-значному варіанті** елементами покриття є саме граничне значення і його найближчий сусід із суміжного класу.
+* **У 3-значному варіанті** елементами покриття є граничне значення та обидва його сусіди (по обидва боки від межі).
+
+(ISTQB CTFL v4.0.1, 4.2.2)
+{
+  "modelVersion": "gemini-3.8-flash",
+  "content": {
+    "parts": [
+      {
+        "text": "\u0412\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u043d\u043e \u0434\u043e \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0435\u043d\u0438\u0445 \u0434\u0430\u043d\u0438\u0445, \u0432\u0456\u0434\u043c\u0456\u043d\u043d\u0456\u0441\u0442\u044c \u043c\u0456\u0436 2-\u0437\u043d\u0430\u0447\u043d\u0438\u043c \u0456 3-\u0437\u043d\u0430\u0447\u043d\u0438\u043c \u0430\u043d\u0430\u043b\u0456\u0437\u043e\u043c \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0438\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u044f\u0433\u0430\u0454 \u0443 \u0432\u0438\u0431\u043e\u0440\u0456 \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0456\u0432 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f \u0434\u043b\u044f \u043c\u0435\u0436\u0456:\n\n* **\u0423 2-\u0437\u043d\u0430\u0447\u043d\u043e\u043c\u0443 \u0432\u0430\u0440\u0456\u0430\u043d\u0442\u0456** \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0430\u043c\u0438 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f \u0454 \u0441\u0430\u043c\u0435 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u0456 \u0439\u043e\u0433\u043e \u043d\u0430\u0439\u0431\u043b\u0438\u0436\u0447\u0438\u0439 \u0441\u0443\u0441\u0456\u0434 \u0456\u0437 \u0441\u0443\u043c\u0456\u0436\u043d\u043e\u0433\u043e \u043a\u043b\u0430\u0441\u0443.\n* **\u0423 3-\u0437\u043d\u0430\u0447\u043d\u043e\u043c\u0443 \u0432\u0430\u0440\u0456\u0430\u043d\u0442\u0456** \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0430\u043c\u0438 \u043f\u043e\u043a\u0440\u0438\u0442\u0442\u044f \u0454 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u0442\u0430 \u043e\u0431\u0438\u0434\u0432\u0430 \u0439\u043e\u0433\u043e \u0441\u0443\u0441\u0456\u0434\u0438 (\u043f\u043e \u043e\u0431\u0438\u0434\u0432\u0430 \u0431\u043e\u043a\u0438 \u0432\u0456\u0434 \u043c\u0435\u0436\u0456).\n\n(ISTQB CTFL v4.0.1, 4.2.2)",
+        "thoughtSignature": "Eq0BCqoBAVjVB3swV2qVAoIoFteeS2l1aKiYPlqGoNa6ijeU40fmOTGFIwwlMlbFBp6-GOxUAerLpOsA_6wfJwxtPuBQG1DE_P3dMdkLYgCU86tPqRzBUo8BYUkyfjD7SQEJgPbBQJ9wNBdm9wkI2GyaZGvN2ERF0YoW_N9KEPM4fHjH2CdreGlKEEuqp-fJIn2ZprHxwGt1R9_svr_iOcgIsLiwseZO7N3A8uGkKhU="
+      }
+    ],
+    "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+    "candidatesTokenCount": 143,
+    "promptTokenCount": 836,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 836
+      }
+    ],
+    "totalTokenCount": 979
+  },
+  "id": "d2bda54d-4aad-4053-b5e1-10385354f808",
+  "invocationId": "e-1aee56f5-08f4-48b4-8213-e61ec0befea4",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "timestamp": 1797509234.300363
+}
+
+
+Session: 9c003084-750a-47a7-a4bd-e62e1d03dc2b
+  Resume with: agents-cli run "<message>" --session-id 9c003084-750a-47a7-a4bd-e62e1d03dc2b

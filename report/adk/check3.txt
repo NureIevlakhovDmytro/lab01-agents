@@ -1,0 +1,10 @@
+$ agents-cli run "Опиши техніку дерева класифікації"
+[user]: Опиши техніку дерева класифікації
+[adk_agent]: 
+[tool_call: lookup_test_technique({"name": "classification-tree"})]
+[tool_response: lookup_test_technique -> {"result": "NOT_FOUND: no verified information about 'classification-tree'."}]Перевірених даних про техніку «дерево класифікації» (classification tree) у базі знань немає. 
+
+Згідно з правилами, я не можу добудовувати відповідь із власних знань за відсутності підтвердженої інформації в системі.
+
+Session: 0d28f7b0-94ac-4b32-a718-fd42cc71dae3
+  Resume with: agents-cli run "<message>" --session-id 0d28f7b0-94ac-4b32-a718-fd42cc71dae3

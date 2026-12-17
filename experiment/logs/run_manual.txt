@@ -1,0 +1,10 @@
+[q1 one-shot] 11.32 s
+[q1 manual] finish, steps 2, 7.29 s
+[q2 one-shot] 11.28 s
+[q2 manual] finish, steps 3, 9.94 s
+[q3 one-shot] 11.82 s
+[q3 manual] finish, steps 4, 10.48 s
+[q4 one-shot] 10.98 s
+[q4 manual] finish, steps 2, 4.52 s
+[q5 one-shot] 9.49 s
+[q5 manual] finish, steps 1, 3.4 s

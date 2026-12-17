@@ -1,0 +1,47 @@
+$ agents-cli run -v "Що таке тест-дизайн?"
+[user]: Що таке тест-дизайн?
+[adk_agent]: **Тест-дизайн** — це етап процесу тестування програмного забезпечення, на якому аналізуються вимоги та проєктуються (розробляються) конкретні тестові випадки (тест-кейси), тестові набори та сценарії тестування для перевірки працездатності системи.
+
+*(Зверніть увагу: ця загальна відповідь не спирається на перевірені дані з нашої бази знань. Перевірені дані доступні для конкретних технік тестування чорної скриньки, таких як еквівалентний поділ, аналіз граничних значень, таблиці рішень тощо).*
+{
+  "modelVersion": "gemini-3.8-flash",
+  "content": {
+    "parts": [
+      {
+        "text": "**\u0422\u0435\u0441\u0442-\u0434\u0438\u0437\u0430\u0439\u043d** \u2014 \u0446\u0435 \u0435\u0442\u0430\u043f \u043f\u0440\u043e\u0446\u0435\u0441\u0443 \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043d\u043e\u0433\u043e \u0437\u0430\u0431\u0435\u0437\u043f\u0435\u0447\u0435\u043d\u043d\u044f, \u043d\u0430 \u044f\u043a\u043e\u043c\u0443 \u0430\u043d\u0430\u043b\u0456\u0437\u0443\u044e\u0442\u044c\u0441\u044f \u0432\u0438\u043c\u043e\u0433\u0438 \u0442\u0430 \u043f\u0440\u043e\u0454\u043a\u0442\u0443\u044e\u0442\u044c\u0441\u044f (\u0440\u043e\u0437\u0440\u043e\u0431\u043b\u044f\u044e\u0442\u044c\u0441\u044f) \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u0456 \u0442\u0435\u0441\u0442\u043e\u0432\u0456 \u0432\u0438\u043f\u0430\u0434\u043a\u0438 (\u0442\u0435\u0441\u0442-\u043a\u0435\u0439\u0441\u0438), \u0442\u0435\u0441\u0442\u043e\u0432\u0456 \u043d\u0430\u0431\u043e\u0440\u0438 \u0442\u0430 \u0441\u0446\u0435\u043d\u0430\u0440\u0456\u0457 \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u0434\u043b\u044f \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u043a\u0438 \u043f\u0440\u0430\u0446\u0435\u0437\u0434\u0430\u0442\u043d\u043e\u0441\u0442\u0456 \u0441\u0438\u0441\u0442\u0435\u043c\u0438.\n\n*(\u0417\u0432\u0435\u0440\u043d\u0456\u0442\u044c \u0443\u0432\u0430\u0433\u0443: \u0446\u044f \u0437\u0430\u0433\u0430\u043b\u044c\u043d\u0430 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u044c \u043d\u0435 \u0441\u043f\u0438\u0440\u0430\u0454\u0442\u044c\u0441\u044f \u043d\u0430 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0435\u043d\u0456 \u0434\u0430\u043d\u0456 \u0437 \u043d\u0430\u0448\u043e\u0457 \u0431\u0430\u0437\u0438 \u0437\u043d\u0430\u043d\u044c. \u041f\u0435\u0440\u0435\u0432\u0456\u0440\u0435\u043d\u0456 \u0434\u0430\u043d\u0456 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456 \u0434\u043b\u044f \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u0438\u0445 \u0442\u0435\u0445\u043d\u0456\u043a \u0442\u0435\u0441\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u0447\u043e\u0440\u043d\u043e\u0457 \u0441\u043a\u0440\u0438\u043d\u044c\u043a\u0438, \u0442\u0430\u043a\u0438\u0445 \u044f\u043a \u0435\u043a\u0432\u0456\u0432\u0430\u043b\u0435\u043d\u0442\u043d\u0438\u0439 \u043f\u043e\u0434\u0456\u043b, \u0430\u043d\u0430\u043b\u0456\u0437 \u0433\u0440\u0430\u043d\u0438\u0447\u043d\u0438\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u044c, \u0442\u0430\u0431\u043b\u0438\u0446\u0456 \u0440\u0456\u0448\u0435\u043d\u044c \u0442\u043e\u0449\u043e).*",
+        "thoughtSignature": "EsEECr4EAVjVB3vCtmpuPBsHYx-tx5x5y7wpw6-tcuDXU4S2E-_tg6WkUaEy1HsdEHlTHf9Ncy274ei8UjJo8z5NYOnzqi9QixpreFJdaokInnvZihv9xrIkBbR3dBK04VU-CjPC5CuGppisB8AWIh9o7U1dBmql1KoNbHCKRdNjcghRQwAXWnTXXkMsGF3HDEVjI8Vjcz51yl3l7wzrFsySJLgYvvERANLhfByGtNhazxOSRtOyD2TCHthTmeCzigLbARai8NEwHWIn2f03oAUD18EL7C0I4C-Ol-Ttq9BgZgbrIAgVcLiCBWczgjhh41v6cIiWNRAn6GhjCNqDiIe_OOQ8HogmDDGuT28Dk2K1Q6D9Txf7kKJkO-rcjdQMEtSdqcg2VUQY2298qVjq4HjqsHtf--lVwAg3AL0-0Hd638_AKA8ssl0f7MA6km5UAYs6XaLGwhLMFnKHJVIZlxTSJ6qHV-ifT_ghioUzfI6N3mxipCtYSK9ZFTaUaJvf99AgTuielngh9scxJ0QvdbswlVlY_FG2hLkeCMkNyuV-0Q4PxbOtiQ2eELMA15QNrfU-SPS3oMofri2Jg5uXLrBJY3NL914JJLzF9_L2oxpxv2XiCYSqVynUXB5bedj9Fm3IAHEv63dZfeJWWGQCHUN4XDVw1sniFtTBA9BJCfjO8TPzDMQ_45p9PS55uuaW99KDg-vGzUewPPWqzavrvbrqV1CZ5Lmi84LgwCRp46FBxf_KJ2uOmrCeRx90Mv8dT6rdfQ=="
+      }
+    ],
+    "role": "model"
+  },
+  "finishReason": "STOP",
+  "usageMetadata": {
+    "candidatesTokenCount": 144,
+    "promptTokenCount": 591,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 591
+      }
+    ],
+    "thoughtsTokenCount": 69,
+    "totalTokenCount": 804
+  },
+  "id": "0f1f65f8-cfaf-4f2e-9bbe-483431e3aea5",
+  "invocationId": "e-660541b0-443d-4cc3-b44b-f8006577b2cd",
+  "author": "adk_agent",
+  "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+  },
+  "nodeInfo": {
+    "path": "adk_agent@1"
+  },
+  "timestamp": 1797509190.79869
+}
+
+
+Session: 0f02e2d9-89bd-4b42-9487-2a25fa77cc0d
+  Resume with: agents-cli run "<message>" --session-id 0f02e2d9-89bd-4b42-9487-2a25fa77cc0d

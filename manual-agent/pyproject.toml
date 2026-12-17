@@ -1,0 +1,21 @@
+[project]
+name = "manual-agent"
+version = "1.0.0"
+description = "Мінімальний AI-агент з власним циклом Observe, Reason, Act, Evaluate (ЛР 1, варіант 5: техніки тест-дизайну)"
+readme = "README.md"
+authors = [
+    { name = "Dmytro Yevlakhov", email = "dmytro.ievlakhov@nure.ua" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=3.11.1",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

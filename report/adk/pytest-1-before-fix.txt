@@ -1,0 +1,826 @@
+$ uv run pytest tests/unit tests/integration -v
+============================= test session starts ==============================
+platform darwin -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- /Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/dyevlakhov/ai-agents/lab01-agents/adk-agent
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/unit/test_tools.py::test_lookup_existing_technique PASSED          [ 16%]
+tests/unit/test_tools.py::test_lookup_missing_technique PASSED           [ 33%]
+tests/integration/test_agent.py::test_agent_stream FAILED                [ 50%]
+tests/integration/test_server_e2e.py::test_adk_run_sse PASSED            [ 66%]
+tests/integration/test_server_e2e.py::test_a2a_chat_stream PASSED        [ 83%]
+tests/integration/test_server_e2e.py::test_agent_card PASSED             [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_agent_stream _______________________________
+
+    async def _drive_root_node() -> None:
+      try:
+        if use_scheduler:
+          # Rehydration warning: DynamicNodeScheduler relies on
+          # session.events scanning. Stateful live EUC/LRO streams
+          # may rehydrate freshly if not yet persisted.
+          scheduler = DynamicNodeScheduler(state=DynamicNodeState())
+          root_ctx._workflow_scheduler = scheduler  # pylint: disable=protected-access
+    
+        try:
+>         await root_ctx._run_node_internal(  # pylint: disable=protected-access
+              root_node,
+              node_input=node_input,
+              resume_inputs=resume_inputs,
+          )
+
+.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner_utils.py:273: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/google/adk/agents/context.py:522: in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <google.adk.agents.context.Context object at 0x11228bcb0>
+node = LlmAgent(name='adk_agent', description='', rerun_on_resume=False, wait_for_output=False, retry_config=None, timeout=No...k=None, on_model_error_callback=None, before_tool_callback=None, after_tool_callback=None, on_tool_error_callback=None)
+node_input = Content(
+  parts=[
+    Part(
+      text='Що таке аналіз граничних значень?'
+    ),
+  ],
+  role='user'
+)
+use_as_output = False, run_id = None, use_sub_branch = False
+override_branch = None, override_isolation_scope = None, raise_on_wait = False
+return_ctx = False, resume_inputs = None, skip_run_id_validation = False
+
+    async def run_node_internal(
+        ctx: Context,
+        node: NodeLike,
+        node_input: Any = None,
+        *,
+        use_as_output: bool = False,
+        run_id: str | None = None,
+        use_sub_branch: bool = False,
+        override_branch: str | None = None,
+        override_isolation_scope: str | None = None,
+        raise_on_wait: bool = False,
+        return_ctx: bool = False,
+        resume_inputs: dict[str, Any] | None = None,
+        skip_run_id_validation: bool = False,
+    ) -> Any:
+      """Executes a node dynamically (Internal Orchestration API)."""
+      from ._workflow import Workflow
+    
+      if not ctx._node_rerun_on_resume:
+        caller_name = ctx.node.name if ctx.node else ctx.node_path
+        raise ValueError(
+            f"Node '{caller_name}' calls ctx.run_node but has"
+            ' rerun_on_resume=False; set rerun_on_resume=True on it (e.g.'
+            ' @node(rerun_on_resume=True) or node(my_node, rerun_on_resume=True)).'
+            ' Reason is that dynamically'
+            ' scheduled nodes might be interrupted, and the workflow'
+            ' wakes-up/re-runs the parent node, so it can get the child node'
+            ' response.'
+        )
+    
+      is_root_agent_run = (
+          ctx.parent_ctx is None and ctx.node is None and not ctx.node_path
+      )
+      default_llm_mode: DefaultLlmNodeMode = (
+          AgentMode.CHAT if is_root_agent_run else AgentMode.SINGLE_TURN
+      )
+      built_node = build_node(node, default_llm_mode=default_llm_mode)
+    
+      if isinstance(node, BaseAgent) and isinstance(built_node, BaseAgent):
+        built_node.parent_agent = node.parent_agent
+    
+      if use_as_output:
+        if not isinstance(ctx.node, Workflow):
+          if ctx._output_delegated:
+            raise ValueError(
+                f'Node {ctx.node_path} already has a use_as_output delegate.'
+            )
+          ctx._output_delegated = True
+    
+      if ctx._workflow_scheduler is not None:
+        if run_id and run_id.isdigit() and not skip_run_id_validation:
+          raise ValueError(
+              f'Explicit run_id "{run_id}" for node "{built_node.name}"'
+              ' must contain non-numeric characters to prevent collision'
+              ' with auto-generated IDs.'
+          )
+    
+      scheduler = ctx._workflow_scheduler
+      if scheduler is None:
+        # No orchestrator installed one, so this call is not part of a replayable
+        # workflow. Use a transfer-only scheduler: it drives the sequential
+        # agent transfer loop but skips session event rehydration, keeping this
+        # path a direct pass-through to NodeRunner as it was before, without
+        # attaching a scheduler to ctx._workflow_scheduler.
+        #
+        # IMPORTANT: ctx._workflow_scheduler MUST remain None for standalone runs.
+        # Across ADK, `ctx._workflow_scheduler is not None` is the canonical check
+        # for whether execution is inside a workflow graph (e.g. for numeric run_id
+        # validation and replay semantics).
+        scheduler = DynamicNodeScheduler(
+            state=DynamicNodeState(), enable_replay=False
+        )
+    
+      child_ctx = await scheduler(
+          ctx,
+          built_node,
+          node_input,
+          node_name=built_node.name,
+          use_as_output=use_as_output,
+          run_id=run_id,
+          use_sub_branch=use_sub_branch,
+          override_branch=override_branch,
+          override_isolation_scope=override_isolation_scope,
+          resume_inputs=resume_inputs,
+      )
+    
+      if (
+          use_as_output
+          and not isinstance(ctx.node, Workflow)
+          and child_ctx
+          and child_ctx.output is not None
+          and not child_ctx.error
+          and not child_ctx.interrupt_ids
+      ):
+        ctx._delegated_output = child_ctx.output
+    
+      transfer_to_agent = child_ctx.actions.transfer_to_agent if child_ctx else None
+      if child_ctx and child_ctx.actions.skip_summarization:
+        ctx.actions.skip_summarization = True
+    
+      if not return_ctx:
+        if child_ctx.error:
+          executed_name = child_ctx.node.name if child_ctx.node else built_node.name
+>         raise DynamicNodeFailError(
+              message=f'Dynamic node {executed_name} failed',
+              error=child_ctx.error,
+              error_node_path=child_ctx.error_node_path,
+          )
+E         google.adk.workflow._errors.DynamicNodeFailError: Dynamic node adk_agent failed
+
+.venv/lib/python3.13/site-packages/google/adk/workflow/_dynamic_node_scheduler.py:869: DynamicNodeFailError
+
+During handling of the above exception, another exception occurred:
+
+    def test_agent_stream() -> None:
+        """
+        Integration test for the agent stream functionality.
+        Tests that the agent returns valid streaming responses.
+        """
+    
+        session_service = InMemorySessionService()
+    
+        session = session_service.create_session_sync(user_id="test_user", app_name="test")
+        runner = Runner(agent=root_agent, session_service=session_service, app_name="test")
+    
+        message = types.Content(
+            role="user",
+            parts=[types.Part.from_text(text="Що таке аналіз граничних значень?")],
+        )
+    
+>       events = list(
+            runner.run(
+                new_message=message,
+                user_id="test_user",
+                session_id=session.id,
+                run_config=RunConfig(streaming_mode=StreamingMode.SSE),
+            )
+        )
+
+tests/integration/test_agent.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/google/adk/runners.py:1144: in run
+    raise agent_error
+.venv/lib/python3.13/site-packages/google/adk/runners.py:1097: in _asyncio_thread_main
+    asyncio.run(_invoke_run_async())
+../../../.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/runners.py:1092: in _invoke_run_async
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/runners.py:1298: in run_async
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/runners.py:603: in _run_node_async
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner_utils.py:326: in run_node_async
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py:169: in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py:157: in _drive
+    return await step
+           ^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner_utils.py:306: in _run
+    await runner._cleanup_root_task(  # pylint: disable=protected-access
+.venv/lib/python3.13/site-packages/google/adk/runners.py:895: in _cleanup_root_task
+    await task
+.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner_utils.py:282: in _drive_root_node
+    raise e.error
+.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py:177: in run
+    await self._execute_node(ctx, node_input)
+.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py:414: in _execute_node
+    await self._run_node_loop(ctx, node_input)
+.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py:434: in _run_node_loop
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/workflow/_base_node.py:225: in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/agents/llm_agent.py:712: in _run_impl
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/workflow/_llm_agent_wrapper.py:601: in run_llm_agent_as_node
+    async for event in run_iter:
+.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py:377: in run_async
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py:478: in _run_with_lifecycle
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py:169: in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py:157: in _drive
+    return await step
+           ^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py:442: in _run
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/agents/llm_agent.py:661: in _run_async_impl
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py:294: in run_async
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py:377: in _run_one_step_async
+    async for llm_response in agen:
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py:557: in _call_llm_async
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_model_call.py:343: in call_llm_async
+    async for event in agen:
+.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py:169: in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py:157: in _drive
+    return await step
+           ^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_model_call.py:304: in _call_llm_with_tracing
+    async for llm_response in agen:
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py:607: in _run_and_handle_error
+    async for response in agen:
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py:579: in run_and_handle_error
+    raise model_error
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py:556: in run_and_handle_error
+    async for llm_response in agen:
+.venv/lib/python3.13/site-packages/google/adk/utils/_runner_utils.py:66: in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/utils/_runner_utils.py:93: in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py:470: in _record_model_responses
+    async for llm_response in timed:
+.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py:1118: in time_model_awaits
+    async for response in responses:
+.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py:280: in generate_content_async
+    await self._preprocess_request(llm_request)
+.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py:795: in _preprocess_request
+    if self._api_backend == GoogleLLMVariant.GEMINI_API:
+       ^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/functools.py:1025: in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py:543: in _api_backend
+    if self.api_client.vertexai
+       ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py:212: in __get__
+    return per_loop_value(
+.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py:173: in per_loop_value
+    return cache.get(build)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py:140: in get
+    built = build()
+            ^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py:213: in <lambda>
+    instance, f'_per_loop_{self.attrname}', lambda: self.func(instance)
+                                                    ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py:537: in api_client
+    return Client(**kwargs)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/google/genai/client.py:422: in __init__
+    self._api_client = self._get_api_client(
+.venv/lib/python3.13/site-packages/google/genai/client.py:477: in _get_api_client
+    return BaseApiClient(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <google.genai._api_client.BaseApiClient object at 0x1124a6a50>
+vertexai = None, api_key = None, credentials = None, project = None
+location = None
+http_options = HttpOptions(
+  api_version='v1beta',
+  headers={
+    'user-agent': 'google-adk/2.17.0 gl-python/3.13.15',
+    'x-goog-api-client': 'google-adk/2.17.0 gl-python/3.13.15'
+  },
+  retry_options=HttpRetryOptions(
+    attempts=3
+  )
+)
+
+    def __init__(
+        self,
+        vertexai: Optional[bool] = None,
+        api_key: Optional[str] = None,
+        credentials: Optional[google.auth.credentials.Credentials] = None,
+        project: Optional[str] = None,
+        location: Optional[str] = None,
+        http_options: Optional[HttpOptionsOrDict] = None,
+    ):
+      self.vertexai = vertexai
+      self.custom_base_url = None
+      if self.vertexai is None:
+        env_enterprise_str = os.environ.get('GOOGLE_GENAI_USE_ENTERPRISE', None)
+        env_vertexai_str = os.environ.get('GOOGLE_GENAI_USE_VERTEXAI', None)
+    
+        env_enterprise = None
+        if env_enterprise_str is not None:
+          env_enterprise = env_enterprise_str.lower() in ['true', '1']
+    
+        env_vertexai = None
+        if env_vertexai_str is not None:
+          env_vertexai = env_vertexai_str.lower() in ['true', '1']
+    
+        if (
+            env_enterprise is not None
+            and env_vertexai is not None
+            and env_enterprise != env_vertexai
+        ):
+          warnings.warn(
+              'Warning: Both GOOGLE_GENAI_USE_ENTERPRISE and'
+              ' GOOGLE_GENAI_USE_VERTEXAI are set with conflicting values. The'
+              ' value of GOOGLE_GENAI_USE_ENTERPRISE will be used.'
+          )
+    
+        if env_enterprise is not None:
+          self.vertexai = env_enterprise
+        elif env_vertexai is not None:
+          self.vertexai = env_vertexai
+    
+      # Validate explicitly set initializer values.
+      if (project or location) and not self.vertexai:
+        raise ValueError('Gemini API does not support project/location.')
+    
+      if credentials and api_key:
+        # API cannot consume both credentials and api_key.
+        raise ValueError(
+            'Credentials and API key are mutually exclusive in the client'
+            ' initializer.'
+        )
+    
+      # Validate http_options if it is provided.
+      validated_http_options = HttpOptions()
+      if isinstance(http_options, dict):
+        try:
+          validated_http_options = HttpOptions.model_validate(http_options)
+        except ValidationError as e:
+          raise ValueError('Invalid http_options') from e
+      elif http_options and _common.is_duck_type_of(http_options, HttpOptions):
+        validated_http_options = http_options
+    
+      if (
+          validated_http_options.base_url_resource_scope
+          and not validated_http_options.base_url
+      ):
+        # base_url_resource_scope is only valid when base_url is set.
+        raise ValueError(
+            'base_url must be set when base_url_resource_scope is set.'
+        )
+    
+      # Retrieve implicitly set values from the environment.
+      env_project = os.environ.get('GOOGLE_CLOUD_PROJECT', None)
+      env_location = os.environ.get('GOOGLE_CLOUD_LOCATION', None)
+      env_api_key = get_env_api_key()
+      self.project = project or env_project
+      self.location = location or env_location
+      self.api_key = api_key or env_api_key
+    
+      self._credentials = credentials
+      self._http_options = HttpOptions()
+      # Initialize the lock. This lock will be used to protect access to the
+      # credentials. This is crucial for thread safety when multiple coroutines
+      # might be accessing the credentials at the same time.
+      self._sync_auth_lock = threading.Lock()
+      self._async_auth_locks: dict[asyncio.AbstractEventLoop, asyncio.Lock] = {}
+    
+      # Handle when to use Vertex AI in express mode (api key).
+      # Explicit initializer arguments are already validated above.
+      if self.vertexai:
+        if credentials and env_api_key:
+          # Explicit credentials take precedence over implicit api_key.
+          logger.info(
+              'The user provided Google Cloud credentials will take precedence'
+              + ' over the API key from the environment variable.'
+          )
+          self.api_key = None
+        elif (
+            api_key
+            and not project
+            and not location
+            and (env_project or env_location)
+        ):
+          # Explicit api_key takes precedence over implicit project/location.
+          logger.info(
+              'The user provided Vertex AI API key will take precedence over the'
+              + ' project/location from the environment variables.'
+          )
+          self.project = None
+          self.location = None
+        elif (project or location) and not api_key and env_api_key:
+          # Explicit project/location takes precedence over implicit api_key.
+          logger.info(
+              'The user provided project/location will take precedence over the'
+              + ' Vertex AI API key from the environment variable.'
+          )
+          self.api_key = None
+        elif (
+            not project
+            and not location
+            and not api_key
+            and (env_project or env_location)
+            and env_api_key
+        ):
+          # Implicit project/location takes precedence over implicit api_key.
+          logger.info(
+              'The project/location from the environment variables will take'
+              + ' precedence over the API key from the environment variables.'
+          )
+          self.api_key = None
+    
+        self.custom_base_url = (
+            validated_http_options.base_url
+            if validated_http_options.base_url
+            else None
+        )
+    
+        if (
+            not self.location
+            and not self.api_key
+        ):
+          if not self.custom_base_url:
+            self.location = 'global'
+          elif self.custom_base_url.endswith('.googleapis.com'):
+            self.location = 'global'
+    
+        # Skip fetching project from ADC if base url is provided in http options.
+        if (
+            not self.project
+            and not self.api_key
+            and not self.custom_base_url
+        ):
+          credentials, self.project = load_auth(project=None)
+          if not self._credentials:
+            self._credentials = credentials
+    
+        has_sufficient_auth = (self.project and self.location) or self.api_key
+    
+        if not has_sufficient_auth and not self.custom_base_url:
+          # Skip sufficient auth check if base url is provided in http options.
+          raise ValueError(
+              'Project or API key must be set when using the Vertex AI API.'
+          )
+        if (
+            (self.api_key and not self.location) or self.location == 'global'
+        ) and not self.custom_base_url:
+          self._http_options.base_url = f'https://aiplatform.googleapis.com/'
+        elif (
+            self.location in _MULTI_REGIONAL_LOCATIONS
+            and not self.custom_base_url
+        ):
+          self._http_options.base_url = (
+              f'https://aiplatform.{self.location}.rep.googleapis.com/'
+          )
+        elif (
+            self.custom_base_url
+            and not self.custom_base_url.endswith('.googleapis.com')
+        ) and not ((project and location) or api_key):
+          # Avoid setting default base url and api version if base_url provided.
+          # API gateway proxy can use the auth in custom headers, not url.
+          # Enable custom url if auth is not sufficient.
+          self._http_options.base_url = self.custom_base_url
+          # Clear project and location if base_url is provided.
+          self.project = None
+          self.location = None
+        else:
+          self._http_options.base_url = (
+              f'https://{self.location}-aiplatform.googleapis.com/'
+          )
+        self._http_options.api_version = 'v1beta1'
+      else:  # Implicit initialization or missing arguments.
+        if not self.api_key:
+>         raise ValueError(
+              'No API key was provided. Please pass a valid API key. Learn how to'
+              ' create an API key at'
+              ' https://ai.google.dev/gemini-api/docs/api-key.'
+          )
+E         ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key.
+
+.venv/lib/python3.13/site-packages/google/genai/_api_client.py:1049: ValueError
+------------------------------ Captured log call -------------------------------
+WARNING  google_adk.google.adk.sessions.in_memory_session_service:in_memory_session_service.py:125 Deprecated. Please migrate to the async method.
+ERROR    google_adk.google.adk.workflow._node_runner:_node_runner.py:205 Node execution failed with exception
+Traceback (most recent call last):
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py", line 177, in run
+    await self._execute_node(ctx, node_input)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py", line 414, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py", line 434, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_base_node.py", line 225, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/llm_agent.py", line 712, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 601, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py", line 478, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/llm_agent.py", line 661, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 294, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 377, in _run_one_step_async
+    async for llm_response in agen:
+    ...<19 lines>...
+          yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 557, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 343, in call_llm_async
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 304, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 607, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 1118, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py", line 280, in generate_content_async
+    await self._preprocess_request(llm_request)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py", line 795, in _preprocess_request
+    if self._api_backend == GoogleLLMVariant.GEMINI_API:
+       ^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/functools.py", line 1025, in __get__
+    val = self.func(instance)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py", line 543, in _api_backend
+    if self.api_client.vertexai
+       ^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py", line 212, in __get__
+    return per_loop_value(
+        instance, f'_per_loop_{self.attrname}', lambda: self.func(instance)
+    )
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py", line 173, in per_loop_value
+    return cache.get(build)
+           ~~~~~~~~~^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py", line 140, in get
+    built = build()
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py", line 213, in <lambda>
+    instance, f'_per_loop_{self.attrname}', lambda: self.func(instance)
+                                                    ~~~~~~~~~^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py", line 537, in api_client
+    return Client(**kwargs)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/genai/client.py", line 422, in __init__
+    self._api_client = self._get_api_client(
+                       ~~~~~~~~~~~~~~~~~~~~^
+        vertexai=resolved_vertexai,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        http_options=http_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/genai/client.py", line 477, in _get_api_client
+    return BaseApiClient(
+        vertexai=vertexai,
+    ...<4 lines>...
+        http_options=http_options,
+    )
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 1049, in __init__
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key.
+ERROR    google_adk.google.adk.runners:runners.py:906 Root node adk_agent failed.
+Traceback (most recent call last):
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+    ...<3 lines>...
+    )
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/context.py", line 522, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 869, in run_node_internal
+    raise DynamicNodeFailError(
+    ...<3 lines>...
+    )
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node adk_agent failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/runners.py", line 895, in _cleanup_root_task
+    await task
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py", line 177, in run
+    await self._execute_node(ctx, node_input)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py", line 414, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_node_runner.py", line 434, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_base_node.py", line 225, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/llm_agent.py", line 712, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 601, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py", line 478, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/agents/llm_agent.py", line 661, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 294, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 377, in _run_one_step_async
+    async for llm_response in agen:
+    ...<19 lines>...
+          yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 557, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 343, in call_llm_async
+    async for event in agen:
+      yield event
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 304, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 607, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/telemetry/_instrumentation.py", line 1118, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py", line 280, in generate_content_async
+    await self._preprocess_request(llm_request)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py", line 795, in _preprocess_request
+    if self._api_backend == GoogleLLMVariant.GEMINI_API:
+       ^^^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/.local/share/uv/python/cpython-3.13.15-macos-aarch64-none/lib/python3.13/functools.py", line 1025, in __get__
+    val = self.func(instance)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py", line 543, in _api_backend
+    if self.api_client.vertexai
+       ^^^^^^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py", line 212, in __get__
+    return per_loop_value(
+        instance, f'_per_loop_{self.attrname}', lambda: self.func(instance)
+    )
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py", line 173, in per_loop_value
+    return cache.get(build)
+           ~~~~~~~~~^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py", line 140, in get
+    built = build()
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/utils/_event_loop_cache.py", line 213, in <lambda>
+    instance, f'_per_loop_{self.attrname}', lambda: self.func(instance)
+                                                    ~~~~~~~~~^^^^^^^^^^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py", line 537, in api_client
+    return Client(**kwargs)
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/genai/client.py", line 422, in __init__
+    self._api_client = self._get_api_client(
+                       ~~~~~~~~~~~~~~~~~~~~^
+        vertexai=resolved_vertexai,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        http_options=http_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/genai/client.py", line 477, in _get_api_client
+    return BaseApiClient(
+        vertexai=vertexai,
+    ...<4 lines>...
+        http_options=http_options,
+    )
+  File "/Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 1049, in __init__
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key.
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/a2a/utils/telemetry.py:119
+  /Users/dyevlakhov/ai-agents/lab01-agents/adk-agent/.venv/lib/python3.13/site-packages/a2a/utils/telemetry.py:119: DeprecationWarning: Legacy A2A tracing is deprecated and will be removed soon. Use a2a.plugins.otel.OpenTelemetryPlugin, or set OTEL_INSTRUMENTATION_A2A_SDK_ENABLED=false.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_agent.py::test_agent_stream - ValueError: No AP...
+==================== 1 failed, 5 passed, 1 warning in 8.23s ====================

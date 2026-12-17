@@ -1,0 +1,18 @@
+{
+  "goal": "Розкажи про аналіз граничних значень",
+  "stop_reason": "api_error",
+  "steps": 1,
+  "llm_calls": 1,
+  "final_answer": "Агент зупинився: помилка API (HTTP 404 NOT_FOUND).",
+  "trace": [
+    {
+      "step": 1,
+      "action": "stopped",
+      "arguments": null,
+      "decision_summary": "",
+      "error": "HTTP 404 NOT_FOUND",
+      "observation": null,
+      "seconds": 0.25
+    }
+  ]
+}
